@@ -1,5 +1,5 @@
 html {
-  background-color: black;     /* what shows at the very bottom */
+  background-color: black;     
 }
 
 body {
@@ -87,7 +87,7 @@ body::after {
 
 
 
-/* Tall area: change this number to make the page longer or shorter */
+
 .scroll-area {
   position: relative;
   height: 200vh;
@@ -97,7 +97,7 @@ body::after {
 .pos {
   position: absolute;
   translate: -50% -50%;
-  color: white;                /* readable as the background goes dark */
+  color: white;                
   font-size: 50px
 }
 
@@ -119,8 +119,6 @@ body::after {
   pointer-events: none;
 }
 
-/* Black information section at the bottom.
-   The top starts see-through (so the hospital image shows) and darkens to solid black. */
 .info {
   position: relative;
   min-height: 100vh;
@@ -139,7 +137,6 @@ body::after {
   overflow-x: clip;            /* stops hidden pop-ups from adding a sideways scrollbar */
 }
 
-/* Square area that holds the dot, ring text, heart, message, and PNG circle */
 .heart-stage {
   position: relative;
   width: min(64vw, 64vh, 520px);
@@ -200,7 +197,7 @@ body::after {
 
 .ring text {
   fill: white;
-  font-size: 42px;             /* bigger letters = tighter spacing */
+  font-size: 42px;             /* bigger letters = smaller spacing */
   font-family: inherit;
 }
 
@@ -251,7 +248,7 @@ body::after {
   line-height: 1.4;
   opacity: 0;
   transition: opacity 1.2s ease;
-  pointer-events: none;        /* so it never blocks clicks on the dot */
+  pointer-events: none;        /*  never blocks clicks on the dot */
 }
 
 .heart-stage.revealed .final-text {
@@ -261,11 +258,11 @@ body::after {
 
 /* Circle of PNGs around the dot */
 .orbit {
-  --r: 60%;                    /* distance from the center: bigger = wider circle */
+  --r: 60%;                    /* distance from the center */
   position: absolute;
   inset: 0;
   z-index: 2;
-  pointer-events: none;        /* only the PNGs themselves are hoverable */
+  pointer-events: none;        /* only the PNGs are hoverable */
 }
 
 .orbit-item {
@@ -295,7 +292,7 @@ body::after {
 
 .orbit-item:hover,
 .orbit-item:focus-visible {
-  z-index: 5;                  /* keeps the hovered pop-up above its neighbors */
+  z-index: 5;                  /* keeps the hovered pop-up above */
 }
 
 /* Pop-up message: appears on the outside of the circle */
@@ -307,12 +304,11 @@ body::after {
   padding: 8px 12px;
   background: white;
   color: black;
-  border-radius: 0;            /* square corners */
+  border-radius: 0;           
   font-size: 14px;
   line-height: 1.3;
   text-align: center;
-  /* pushes the pop-up straight outward from the center of the circle;
-     the 70px is the gap from the PNG's center */
+ 
   translate:
     calc(-50% + sin(var(--a)) * (50% + 70px))
     calc(-50% - cos(var(--a)) * (50% + 70px));
@@ -324,21 +320,4 @@ body::after {
 .orbit-item:hover .popup,
 .orbit-item:focus-visible .popup {
   opacity: 1;
-}
-
-/* Smaller pop-ups on small screens */
-@media (max-width: 700px) {
-  .popup {
-    width: 120px;
-    padding: 6px 8px;
-    font-size: 12px;
-    translate:
-      calc(-50% + sin(var(--a)) * (50% + 45px))
-      calc(-50% - cos(var(--a)) * (50% + 45px));
-  }
-}
-
-/* Respect people who turn off animations in their system settings */
-@media (prefers-reduced-motion: reduce) {
-  .ring, .big-dot { animation: none; }
 }

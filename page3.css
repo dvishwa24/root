@@ -56,9 +56,9 @@ figcaption {
   transition: transform 0.4s ease;
 }
 
-/* Expands on hover (and when focused with the keyboard) */
+/* Expands on hover */
 .home-dot:hover,
 .home-dot:focus-visible {
-  transform: scale(1.6);       /* 1.6 = 60% bigger */
+  transform: scale(1.6);      
   outline: none;
 }
