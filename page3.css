@@ -1,0 +1,64 @@
+body {
+  background-color: black;
+  color: rgb(255, 193, 235);
+  font-family: cursive;
+  margin: 0;
+  padding: 40px 20px;
+}
+
+h1 {
+  font-family: 'Coral Pixels', sans-serif;
+  color: white;
+  text-align: center;
+}
+
+p {
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.images {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 40px 0;
+}
+
+.images figure {
+  margin: 0;
+  text-align: center;
+}
+
+.images img {
+  width: 300px;
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* Faded red dot in the bottom left corner: links back to the first page */
+.home-dot {
+  position: fixed;             /* stays in the corner while you scroll */
+  left: 40px;
+  bottom: 40px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 0, 0, 0.8), rgba(255, 0, 0, 0) 70%);
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.4s ease;
+}
+
+/* Expands on hover (and when focused with the keyboard) */
+.home-dot:hover,
+.home-dot:focus-visible {
+  transform: scale(1.6);       /* 1.6 = 60% bigger */
+  outline: none;
+}

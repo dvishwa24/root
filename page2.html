@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Project</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="sketchy">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" result="noise">
+        <animate attributeName="baseFrequency" values="0.03;0.04;0.03" dur="0.9s" repeatCount="indefinite" />
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" />
+    </filter>
+  </svg>
+
+  <div class="arrow">
+    
+      <path d="M30 5 C20 25, 40 40, 30 60 C20 80, 40 95, 30 115" />
+      <path d="M12 98 C20 105, 26 112, 30 120 C36 112, 44 105, 50 98" />
+    
+  </div>
+
+  <section class="hero">
+    <!-- "misdiagnosed" links to the second page (change about.html if your page has a different file name) -->
+    <h1>Millions of women are <a href="about.html" class="special">misdiagnosed</a> each year.</h1>
+  </section>
+
+  <div class="buttons">
+  </div>
+
+  <section class="scroll-area">
+    <span class="pos pos1">anxiety</span>
+    <span class="pos pos2">dehydration</span>
+    <span class="pos pos3">low apetite</span>
+    <span class="pos pos4">lack of sleep</span>
+    <span class="pos pos5">heavy periods</span>
+
+    
+  </section>
+
+  <div class="pain" style="top: 25vh;  left: 70%;"></div>
+
+  <div class="pain" style="top: 90vh;  left: 20%;"></div>
+  <div class="pain" style="top: 120vh; left: 75%;"></div>
+
+  <div class="pain" style="top: 132vh; left: 15%;"></div>
+  <div class="pain" style="top: 152vh; left: 55%;"></div>
+  <div class="pain" style="top: 188vh; left: 85%;"></div>
+
+  <div class="pain" style="top: 200vh; left: 25%;"></div>
+  <div class="pain" style="top: 220vh; left: 50%;"></div>
+  <div class="pain" style="top: 228vh; left: 75%;"></div>
+  <div class="pain" style="top: 240vh; left: 10%;"></div>
+
+  <!-- Black information section at the bottom -->
+  <section class="info">
+    <div class="heart-stage" id="painStage">
+
+      <!-- Dot + spinning text (fades out when the dot is clicked) -->
+      <div class="pain-group">
+        <svg class="ring" viewBox="0 0 500 500" aria-hidden="true">
+          <defs>
+            <path id="circlePath" d="M50,250 a200,200 0 1,1 400,0 a200,200 0 1,1 -400,0" />
+          </defs>
+          <text class="ring-line ring-a">
+            <textPath href="#circlePath" textLength="1245" lengthAdjust="spacing">371,000 Americans die each year due to misdiagnoses.</textPath>
+          </text>
+          <text class="ring-line ring-b">
+            <textPath href="#circlePath" textLength="1245" lengthAdjust="spacing">Women are 30% more likely to be misdiagnosed than men.</textPath>
+          </text>
+        </svg>
+
+        <button class="big-dot" id="painDot" aria-label="Reveal the heart"></button>
+      </div>
+
+      <!-- Heart + message (fade in after the click) -->
+      <svg class="heart" viewBox="0 0 32 29" aria-label="Red heart">
+        <path d="M16 28 C16 28 2 18 2 9.5 C2 5 5.5 2 9.5 2 C12.5 2 15 3.8 16 6 C17 3.8 19.5 2 22.5 2 C26.5 2 30 5 30 9.5 C30 18 16 28 16 28 Z" />
+      </svg>
+
+      <p class="final-text">Always fight to be seen, to be examined, and to be heard.</p>
+
+      <!-- Circle of PNGs around the dot. --a is each one's angle around the circle (0deg = top). -->
+      <div class="orbit">
+
+        <div class="orbit-item" style="--a: 0deg;" tabindex="0">
+          <img src="images/syringe png.webp" alt="Image 1">
+          <span class="popup">Your pain exists and is valid.</span>
+        </div>
+
+        <div class="orbit-item" style="--a: 30deg;" tabindex="0">
+          <img src="images/pills.png" alt="Image 2">
+          <span class="popup">Don't try to be superwoman, ask for help.</span>
+        </div>
+
+        <div class="orbit-item" style="--a: 60deg;" tabindex="0">
+          <img src="images/wheelchair.png" alt="Image 3">
+          <span class="popup">Allow your body rest.</span>
+        </div>
+
+        <div class="orbit-item" style="--a: 90deg;" tabindex="0">
+          <img src="images/iv%20bag.webp" alt="Image 4">
+          <span class="popup">Advocate for yourself and your needs.</span>
+        </div>
+
+        <div class="orbit-item" style="--a: 120deg;" tabindex="0">
+          <img src="images/monitor.avif" alt="Image 5">
+          <span class="popup">Listen to your body.</span>
+        </div>
+
+        <div class="orbit-item" style="--a: 150deg;" tabindex="0">
+          <img src="images/blue-gloves.webp" alt="Image 6">
+          <span class="popup">Ask for a second opinion.</span>
+        </div>
+
+        <div class="orbit-item" style="--a: 180deg;" tabindex="0">
+          <img src="images/mask.webp" alt="Image 7">
+          <span class="popup">Bring notes to your appointments.</span>
+        </div>
+
+        <div class="orbit-item" style="--a: 210deg;" tabindex="0">
+          <img src="images/electrode.png" alt="Image 8">
+          <span class="popup">Fight for a diagnosis.</span>
+        </div>
+
+        <div class="orbit-item" style="--a: 240deg;" tabindex="0">
+          <img src="images/gauze%20png.png" alt="Image 9">
+          <span class="popup">Confide in those close to you.</span>
+        </div>
+
+        <div class="orbit-item" style="--a: 270deg;" tabindex="0">
+          <img src="images/light-blue-hospital-gown.png" alt="Image 10">
+          <span class="popup">It's okay to ask a lot of questions.</span>
+        </div>
+
+        <div class="orbit-item" style="--a: 300deg;" tabindex="0">
+          <img src="images/bloodpressure.png" alt="Image 11">
+          <span class="popup">Research your conditions.</span>
+        </div>
+
+        <div class="orbit-item" style="--a: 330deg;" tabindex="0">
+          <img src="images/sthetoscope.png" alt="Image 12">
+          <span class="popup">Push for answers, even if it takes a while.</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const root = document.documentElement;
+    const arrow = document.querySelector(".arrow");
+
+    function update() {
+      const max = root.scrollHeight - window.innerHeight;
+      const progress = max > 0 ? window.scrollY / max : 0;
+
+      root.style.setProperty("--fade", Math.min(1, progress * 1.1));
+      arrow.style.opacity = progress > 0.95 ? Math.max(0, (1 - progress) * 20) : 1;
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("show", entry.isIntersecting);
+      });
+    }, { rootMargin: "0px 0px -25% 0px" });
+
+    document.querySelectorAll(".pos").forEach((el) => observer.observe(el));
+
+    // Click the red dot to reveal the heart
+    const stage = document.getElementById("painStage");
+    document.getElementById("painDot").addEventListener("click", () => {
+      stage.classList.add("revealed");
+    });
+  </script>
+
+</body>
+</html>

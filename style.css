@@ -1,0 +1,344 @@
+html {
+  background-color: black;     /* what shows at the very bottom */
+}
+
+body {
+  font-family: cursive;
+  color: #000000;
+  text-align: center;
+  margin: 0;
+}
+
+h1 {
+  color: rgb(255, 193, 235);
+  font-size: 50px
+}
+
+buttons {
+    margin-top: 10px;
+}
+
+.button {
+  display: inline;
+  padding: 1px 10px;
+  margin: 8px;
+  border: 1px solid white;
+  border-radius: 5px;
+  color: #000000;
+  text-decoration: none;
+  font-size: 20px;
+  background-color: rgb(255, 193, 235) !important;
+  font-family: "Coral Pixels", sans-serif;
+  border-color: #000000;
+  outline-style: solid;
+  outline-width: 0px;
+}
+
+
+.button:hover {
+  background-color: white;
+  color: black;
+}
+
+
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.special {
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  display: inline-block; 
+  transition: transform 0.2s;
+  cursor: pointer;
+}
+
+.special:hover {
+  transform: scale(1.3);
+}
+
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("images/hospital%20beds.jpg") center / cover no-repeat;
+  filter: blur(8px);
+  transform: scale(1.1);
+  will-change: transform;
+  z-index: -1;
+}
+
+
+
+/* Black layer on top of the image that gets darker as you scroll */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: black;
+  opacity: var(--fade, 0);     /* set by the JavaScript */
+  z-index: -1;                 /* still behind the text */
+}
+
+
+
+
+/* Tall area: change this number to make the page longer or shorter */
+.scroll-area {
+  position: relative;
+  height: 200vh;
+}
+
+/* Surrounding text: hidden until scrolled to */
+.pos {
+  position: absolute;
+  translate: -50% -50%;
+  color: white;                /* readable as the background goes dark */
+  font-size: 50px
+}
+
+/* Where each text sits down the page (top) and across it (left) */
+.pos1 { top: 8vh;   left: 50%; }
+.pos2 { top: 40vh;  left: 25%; }
+.pos3 { top: 72vh;  left: 75%; }
+.pos4 { top: 104vh; left: 30%; }
+.pos5 { top: 136vh; left: 65%; }
+
+
+.pain {
+  position: absolute;
+  translate: -50% -50%;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 0, 0, 0.8), rgba(255, 0, 0, 0) 70%);
+  pointer-events: none;
+}
+
+/* Black information section at the bottom.
+   The top starts see-through (so the hospital image shows) and darkens to solid black. */
+.info {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0)    0,
+    rgba(0, 0, 0, 0.35) 20vh,
+    rgba(0, 0, 0, 0.75) 40vh,
+    rgb(0, 0, 0)        60vh
+  );
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 20px;
+  overflow-x: clip;            /* stops hidden pop-ups from adding a sideways scrollbar */
+}
+
+/* Square area that holds the dot, ring text, heart, message, and PNG circle */
+.heart-stage {
+  position: relative;
+  width: min(64vw, 64vh, 520px);
+  aspect-ratio: 1;
+}
+
+/* Dot + spinning text: fades out when .revealed is added */
+.pain-group {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  transition: opacity 1.2s ease, visibility 0s;
+}
+
+.heart-stage.revealed .pain-group {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 1.2s ease, visibility 0s 1.2s;
+}
+
+/* Big pulsing red dot */
+.big-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 52%;
+  aspect-ratio: 1;
+  border: none;
+  padding: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff2a2a 0%, #d60000 70%, #b00000 100%);
+  box-shadow: 0 0 60px 20px rgba(255, 0, 0, 0.45);
+  cursor: pointer;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.1); }
+}
+
+/* Text wrapped around the dot, slowly spinning */
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;        /* clicks pass through to the dot */
+  animation: spin 45s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.ring text {
+  fill: white;
+  font-size: 42px;             /* bigger letters = tighter spacing */
+  font-family: inherit;
+}
+
+/* The two sentences take turns fading in and out (10s loop) */
+.ring-a { animation: fadeA 10s ease-in-out infinite; }
+.ring-b { animation: fadeB 10s ease-in-out infinite; }
+
+@keyframes fadeA {
+  0%, 40%   { opacity: 1; }
+  50%, 90%  { opacity: 0; }
+  100%      { opacity: 1; }
+}
+
+@keyframes fadeB {
+  0%, 40%   { opacity: 0; }
+  50%, 90%  { opacity: 1; }
+  100%      { opacity: 0; }
+}
+
+/* Red heart: hidden until the dot is clicked */
+.heart {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 40%;
+  fill: #e60000;
+  filter: drop-shadow(0 0 25px rgba(255, 0, 0, 0.5));
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+
+.heart-stage.revealed .heart {
+  opacity: 1;
+}
+
+/* White message under the heart: appears 1.5s after the click */
+.final-text {
+  position: absolute;
+  top: 68%;
+  left: 50%;
+  translate: -50% 0;
+  width: 80%;
+  margin: 0;
+  color: white;
+  font-size: clamp(16px, 2.4vw, 26px);
+  line-height: 1.4;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;        /* so it never blocks clicks on the dot */
+}
+
+.heart-stage.revealed .final-text {
+  opacity: 1;
+  transition-delay: 1.5s;
+}
+
+/* Circle of PNGs around the dot */
+.orbit {
+  --r: 60%;                    /* distance from the center: bigger = wider circle */
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;        /* only the PNGs themselves are hoverable */
+}
+
+.orbit-item {
+  position: absolute;
+  width: 17%;                  
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  left: calc(50% + var(--r) * sin(var(--a)));
+  top:  calc(50% - var(--r) * cos(var(--a)));
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+}
+
+.orbit-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.25s;
+}
+
+.orbit-item:hover img,
+.orbit-item:focus-visible img {
+  transform: scale(1.2);
+}
+
+.orbit-item:hover,
+.orbit-item:focus-visible {
+  z-index: 5;                  /* keeps the hovered pop-up above its neighbors */
+}
+
+/* Pop-up message: appears on the outside of the circle */
+.popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 160px;
+  padding: 8px 12px;
+  background: white;
+  color: black;
+  border-radius: 0;            /* square corners */
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: center;
+  /* pushes the pop-up straight outward from the center of the circle;
+     the 70px is the gap from the PNG's center */
+  translate:
+    calc(-50% + sin(var(--a)) * (50% + 70px))
+    calc(-50% - cos(var(--a)) * (50% + 70px));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.orbit-item:hover .popup,
+.orbit-item:focus-visible .popup {
+  opacity: 1;
+}
+
+/* Smaller pop-ups on small screens */
+@media (max-width: 700px) {
+  .popup {
+    width: 120px;
+    padding: 6px 8px;
+    font-size: 12px;
+    translate:
+      calc(-50% + sin(var(--a)) * (50% + 45px))
+      calc(-50% - cos(var(--a)) * (50% + 45px));
+  }
+}
+
+/* Respect people who turn off animations in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  .ring, .big-dot { animation: none; }
+}
